@@ -1,3 +1,16 @@
+# Version 6.0.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Implement __serialize() and __unserialize() besides \Serializable
+* Switch from herrera-io/annotations to appserver-io/annotations
+* Switch unit tests to PHPUnit 10.5
+
 # Version 5.0.0
 
 ## Bugfixes

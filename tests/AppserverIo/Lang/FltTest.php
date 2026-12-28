@@ -29,7 +29,7 @@ namespace AppserverIo\Lang;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class FltTest extends \PHPUnit_Framework_TestCase
+class FltTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -135,7 +135,7 @@ class FltTest extends \PHPUnit_Framework_TestCase
     public function testValueOfWithNumberFormatException()
     {
         // set the expected exception
-        $this->setExpectedException('\AppserverIo\Lang\NumberFormatException');
+        $this->expectException('\AppserverIo\Lang\NumberFormatException');
         // initialize a new Float instance
         $int = Flt::valueOf(
             new Strng('!17')
@@ -165,7 +165,7 @@ class FltTest extends \PHPUnit_Framework_TestCase
     public function testParseFloatWithNumberFormaException()
     {
         // set the expected exception
-        $this->setExpectedException('\AppserverIo\Lang\NumberFormatException');
+        $this->expectException('\AppserverIo\Lang\NumberFormatException');
         // initialize a new Float instance
         $float = Flt::parseFloat(new Strng('!17'));
     }

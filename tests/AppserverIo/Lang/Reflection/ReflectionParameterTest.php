@@ -29,7 +29,7 @@ namespace AppserverIo\Lang\Reflection;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class ReflectionParameterTest extends \PHPUnit_Framework_TestCase
+class ReflectionParameterTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

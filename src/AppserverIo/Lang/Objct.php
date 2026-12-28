@@ -1,7 +1,7 @@
 <?php
 
 /**
- * \AppserverIo\Lang\Object
+ * \AppserverIo\Lang\Objct
  *
  * NOTICE OF LICENSE
  *
