@@ -29,7 +29,7 @@ namespace AppserverIo\Lang\Reflection;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class ReflectionMethodTest extends \PHPUnit_Framework_TestCase
+class ReflectionMethodTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -45,9 +45,9 @@ class ReflectionMethodTest extends \PHPUnit_Framework_TestCase
      * Initializes the instance before we run each test.
      *
      * @return void
-     * @see PHPUnit_Framework_TestCase::setUp()
+     * @see PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->reflectionMethod = new ReflectionMethod(__CLASS__, ReflectionMethodTest::METHOD_NAME);
     }
@@ -98,10 +98,10 @@ class ReflectionMethodTest extends \PHPUnit_Framework_TestCase
      * Test if an execption is thrown if a requested annotation is not available.
      *
      * @return void
-     * @expectedException AppserverIo\Lang\Reflection\ReflectionException
      */
     public function testGetAnnotationWithException()
     {
+        $this->expectException(\AppserverIo\Lang\Reflection\ReflectionException::class);
         $this->reflectionMethod->getAnnotation('UnknownAnnotation');
     }
 

@@ -289,7 +289,7 @@ class ReflectionMethod extends Objct implements MethodInterface, \Serializable
     public function invoke($object)
     {
         $args = func_get_args(); // load the arguments, drop the first one (because this is always the instance itself)
-        return $this->invokeArgs($object, array_splice($args, 1, 1));
+        return $this->invokeArgs($object, array_values(array_splice($args, 1, 1)));
     }
 
     /**
@@ -303,7 +303,7 @@ class ReflectionMethod extends Objct implements MethodInterface, \Serializable
      */
     public function invokeArgs($object, array $args = array())
     {
-        return $this->toPhpReflectionMethod()->invokeArgs($object, $args);
+        return $this->toPhpReflectionMethod()->invokeArgs($object, array_values($args));
     }
 
     /**
@@ -361,5 +361,27 @@ class ReflectionMethod extends Objct implements MethodInterface, \Serializable
 
         // initialize and return the timeout method instance
         return new ReflectionMethod($className, $methodName, $annotationsToIgnore, $annotationAliases);
+    }
+
+    /**
+     * Used by serialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @return array The data to be serialized
+     */
+    public function __serialize(): array
+    {
+        return array($this->serialize());
+    }
+
+    /**
+     * Used by unserialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @param array $data The data returned by __serialize()
+     *
+     * @return void
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->unserialize($data[0]);
     }
 }

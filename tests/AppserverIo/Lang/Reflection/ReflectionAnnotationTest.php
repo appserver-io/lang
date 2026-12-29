@@ -35,7 +35,7 @@ namespace AppserverIo\Lang\Reflection;
  *     @Inner(name="AnotherTest")
  * })
  */
-class ReflectionAnnotationTest extends \PHPUnit_Framework_TestCase
+class ReflectionAnnotationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -48,9 +48,9 @@ class ReflectionAnnotationTest extends \PHPUnit_Framework_TestCase
     /**
      * Initializes the instance before we run each test.
      * @return void
-     * @see PHPUnit_Framework_TestCase::setUp()
+     * @see PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->annotationInstance = new ReflectionAnnotation(ReflectionAnnotationTest::ANNOTATION_NAME);
     }

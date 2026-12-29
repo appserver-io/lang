@@ -4,11 +4,11 @@
   "homepage": "https://github.com/appserver-io/lang",
   "license": "OSL-3.0",
   "require": {
-    "php": ">=5.4.0",
-    "herrera-io/annotations": "1.0.*"
+    "php": ">=8.2",
+    "appserver-io/annotations": "^1.1"
   },
   "require-dev": {
-    "appserver-io/build": "~2.0"
+    "phpunit/phpunit": "^10.5"
   },
   "autoload": {
     "psr-0": {

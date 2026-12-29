@@ -30,7 +30,7 @@ namespace AppserverIo\Lang\Reflection;
  *
  * @MockAnnotation(name=MockAnnotation, description="some description", value="a value")
  */
-class ReflectionClassTest extends \PHPUnit_Framework_TestCase
+class ReflectionClassTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,9 +44,9 @@ class ReflectionClassTest extends \PHPUnit_Framework_TestCase
      * Initializes the instance before we run each test.
      *
      * @return void
-     * @see PHPUnit_Framework_TestCase::setUp()
+     * @see PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->reflectionClass = new ReflectionClass(__CLASS__);
     }
@@ -114,10 +114,11 @@ class ReflectionClassTest extends \PHPUnit_Framework_TestCase
     /**
      * Test if this method is available in the reflection method list.
      *
-     * @return void @expectedException AppserverIo\Lang\Reflection\ReflectionException
+     * @return void
      */
     public function testGetMethodWithException()
     {
+        $this->expectException(\AppserverIo\Lang\Reflection\ReflectionException::class);
         $this->reflectionClass->getMethod('someUnknownMethod');
     }
 
@@ -148,10 +149,10 @@ class ReflectionClassTest extends \PHPUnit_Framework_TestCase
      * Test if an execption is thrown if a requested annotation is not available.
      *
      * @return void
-     * @expectedException AppserverIo\Lang\Reflection\ReflectionException
      */
     public function testGetAnnotationWithException()
     {
+        $this->expectException(\AppserverIo\Lang\Reflection\ReflectionException::class);
         $this->reflectionClass->getAnnotation('UnknownAnnotation');
     }
 

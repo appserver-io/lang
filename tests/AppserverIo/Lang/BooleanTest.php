@@ -29,7 +29,7 @@ namespace AppserverIo\Lang;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class BooleanTest extends \PHPUnit_Framework_TestCase
+class BooleanTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -223,7 +223,7 @@ class BooleanTest extends \PHPUnit_Framework_TestCase
     public function testConstructorWithClassCastException()
     {
         // set the expected exception
-        $this->setExpectedException('\AppserverIo\Lang\ClassCastException');
+        $this->expectException('\AppserverIo\Lang\ClassCastException');
         // try to initialize a new Boolean instance
         $boolean = new Boolean('xxx');
     }

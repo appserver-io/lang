@@ -29,7 +29,7 @@ namespace AppserverIo\Lang\Reflection;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class ReflectionPropertyTest extends \PHPUnit_Framework_TestCase
+class ReflectionPropertyTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -51,9 +51,9 @@ class ReflectionPropertyTest extends \PHPUnit_Framework_TestCase
      * Initializes the instance before we run each test.
      *
      * @return void
-     * @see PHPUnit_Framework_TestCase::setUp()
+     * @see PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->reflectionProperty = new ReflectionProperty(__CLASS__, ReflectionPropertyTest::PROPERTY_NAME);
     }
@@ -104,10 +104,10 @@ class ReflectionPropertyTest extends \PHPUnit_Framework_TestCase
      * Test if an execption is thrown if a requested annotation is not available.
      *
      * @return void
-     * @expectedException AppserverIo\Lang\Reflection\ReflectionException
      */
     public function testGetAnnotationWithException()
     {
+        $this->expectException(\AppserverIo\Lang\Reflection\ReflectionException::class);
         $this->reflectionProperty->getAnnotation('UnknownAnnotation');
     }
 

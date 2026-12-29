@@ -222,4 +222,26 @@ class Boolean extends Objct
     {
         $this->value = unserialize($data);
     }
+
+    /**
+     * Used by serialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @return array The data to be serialized
+     */
+    public function __serialize(): array
+    {
+        return array($this->serialize());
+    }
+
+    /**
+     * Used by unserialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @param array $data The data returned by __serialize()
+     *
+     * @return void
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->unserialize($data[0]);
+    }
 }

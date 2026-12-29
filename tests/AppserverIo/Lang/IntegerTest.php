@@ -29,7 +29,7 @@ namespace AppserverIo\Lang;
  * @link      https://github.com/appserver-io/lang
  * @link      http://www.appserver.io
  */
-class IntegerTest extends \PHPUnit_Framework_TestCase
+class IntegerTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -133,7 +133,7 @@ class IntegerTest extends \PHPUnit_Framework_TestCase
     public function testValueOfWithNumberFormatException()
     {
         // set the expected exception
-        $this->setExpectedException('\AppserverIo\Lang\NumberFormatException');
+        $this->expectException('\AppserverIo\Lang\NumberFormatException');
         // initialize a new Integer instance
         $int = Integer::valueOf(new Strng('!17'));
     }
@@ -159,7 +159,7 @@ class IntegerTest extends \PHPUnit_Framework_TestCase
     public function testParseIntegerWithNumberFormaException()
     {
         // set the expected exception
-        $this->setExpectedException('\AppserverIo\Lang\NumberFormatException');
+        $this->expectException('\AppserverIo\Lang\NumberFormatException');
         // initialize a new Integer instance
         $int = Integer::parseInteger(new Strng('!17'));
     }
